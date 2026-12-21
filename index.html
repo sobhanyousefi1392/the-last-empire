@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101820">
+
+    <meta name="description" content="Welcome to The Last Empire. Explore maps, discover campaigns, and shape the history of your world.">
+
+    <title>The Last Empire | Official World</title>
+
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+    <header class="mobile-header">
+        <button id="menuToggle" aria-label="Open Menu">☰</button>
+        <h2>THE LAST EMPIRE</h2>
+        <span class="crown">♛</span>
+    </header>
+
+    <div class="page-layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-crown">♛</div>
+                <h1>THE LAST<br>EMPIRE</h1>
+                <p>RULE YOUR WORLD</p>
+            </div>
+
+            <nav class="main-nav">
+
+                <a href="#home" class="nav-link active">
+                    ⌂ <span>Home</span>
+                </a>
+
+                <a href="#featured" class="nav-link">
+                    ♛ <span>Featured Maps</span>
+                </a>
+
+                <a href="#archive" class="nav-link">
+                    ▦ <span>Map Archive</span>
+                </a>
+
+                <a href="#news" class="nav-link">
+                    ◈ <span>News & Updates</span>
+                </a>
+
+                <a href="#account" class="nav-link" id="accountNavLink">
+                    ◉ <span>My Account</span>
+                </a>
+
+            </nav>
+
+            <div class="world-stats">
+
+                <h3>World Statistics</h3>
+
+                <div class="stat">
+                    <span>Published Maps</span>
+                    <strong id="mapCount">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Featured Maps</span>
+                    <strong id="featuredCount">0</strong>
+                </div>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <span>THE LAST EMPIRE</span>
+                <small>OFFICIAL WORLD</small>
+            </div>
+
+        </aside>
+
+        <main class="main-content" id="home">
+
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        WELCOME TO THE WORLD
+                    </span>
+
+                    <h2>
+                        Rewrite<br>
+                        <span>History</span>
+                    </h2>
+
+                    <p>
+                        Enter the world of empires, explore new maps,
+                        discover legendary campaigns, and shape the
+                        destiny of the world.
+                    </p>
+
+                    <a href="#archive" class="gold-button">
+                        Explore Maps →
+                    </a>
+
+                </div>
+
+                <div class="hero-decoration">♛</div>
+
+            </section>
+
+            <section class="content-section" id="featured">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            SELECTED CAMPAIGNS
+                        </span>
+
+                        <h2>Featured Maps</h2>
+                    </div>
+
+                    <span class="section-mark">
+                        FEATURED
+                    </span>
+
+                </div>
+
+                <div class="map-grid" id="featuredMaps"></div>
+
+            </section>
+
+            <section class="content-section" id="archive">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            EXPLORE THE WORLD
+                        </span>
+
+                        <h2>Map Archive</h2>
+                    </div>
+
+                    <span class="section-mark">
+                        ARCHIVE
+                    </span>
+
+                </div>
+
+                <div class="map-grid" id="allMaps"></div>
+
+            </section>
+
+            <section class="news-section" id="news">
+
+                <span class="eyebrow">
+                    LATEST UPDATES
+                </span>
+
+                <h2>News & Updates</h2>
+
+                <p>
+                    New maps, empire updates, and announcements
+                    will be published here soon.
+                </p>
+
+            </section>
+
+            <!-- MY ACCOUNT -->
+
+            <section class="account-section" id="account" hidden>
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            MEMBER ACCESS
+                        </span>
+
+                        <h2>My Account</h2>
+                    </div>
+
+                    <span class="section-mark">
+                        ACCOUNT
+                    </span>
+
+                </div>
+
+                <div class="account-panel" id="accountPanel">
+
+                    <div class="account-intro">
+                        <div class="account-crown">♛</div>
+
+                        <h2>Welcome Back</h2>
+
+                        <p>
+                            Sign in to access restricted maps
+                            and exclusive campaigns.
+                        </p>
+                    </div>
+
+                    <form id="loginForm">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                            class="gold-button"
+                            id="loginButton"
+                        >
+                            Sign In
+                        </button>
+
+                        <p
+                            id="loginMessage"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+                    <div id="accountStatus" hidden>
+                        <h3>Account Active</h3>
+                        <p id="loggedInUsername"></p>
+
+                        <button
+                            type="button"
+                            class="gold-button"
+                            id="logoutButton"
+                        >
+                            Sign Out
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+
+                <span>THE LAST EMPIRE</span>
+
+                <p>
+                    BUILD YOUR EMPIRE. SHAPE HISTORY.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <script src="maps1.js"></script>
+    <script src="script1.js"></script>
+
+</body>
+</html>

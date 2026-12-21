@@ -1,0 +1,696 @@
+
+/* ==================================================
+   THE LAST EMPIRE
+   FINAL MAIN WEBSITE STYLESHEET
+================================================== */
+
+/* ---------- COLORS ---------- */
+
+:root {
+    --navy: #0b111a;
+    --sidebar: #121e2b;
+    --panel: #192838;
+    --panel-light: #24394d;
+
+    --gold: #d9b45e;
+    --gold-light: #f3d58c;
+    --gold-dark: #a9863f;
+
+    --text: #f4f1e8;
+    --muted: #a7b2bf;
+
+    --border: rgba(217, 180, 94, 0.2);
+}
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--navy);
+    color: var(--text);
+    direction: ltr;
+    text-align: left;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ---------- MOBILE HEADER ---------- */
+
+.mobile-header {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 300;
+}
+
+.mobile-header h2 {
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.menu-toggle {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 21px;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--sidebar);
+    border-left: 1px solid var(--border);
+    padding: 38px 23px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.brand h1 {
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 14px 17px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: var(--panel-light);
+    color: var(--gold-light);
+    transform: translateX(-3px);
+}
+
+/* ---------- STATISTICS ---------- */
+
+.world-stats {
+    margin-top: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 12px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
+}
+
+.stat-item strong {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+
+.main-content {
+    margin-right: 280px;
+    margin-left: 0;
+    padding: 45px 55px;
+    max-width: 1750px;
+}
+
+/* ---------- HERO SECTION ---------- */
+
+.hero {
+    min-height: 390px;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(11, 17, 26, 0.97),
+            rgba(30, 47, 64, 0.94)
+        );
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 55px;
+}
+
+.hero::after {
+    content: "♛";
+    position: absolute;
+    right: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 210px;
+    color: rgba(217, 180, 94, 0.08);
+    pointer-events: none;
+}
+
+.hero h2 {
+    color: var(--gold-light);
+    font-size: 55px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    max-width: 700px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-button {
+    display: inline-block;
+    width: fit-content;
+    padding: 14px 28px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-radius: 7px;
+    transition: 0.25s;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+/* ---------- SECTIONS ---------- */
+
+.section {
+    margin-bottom: 55px;
+    scroll-margin-top: 30px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title h2 {
+    font-size: 25px;
+    font-weight: 750;
+    color: var(--gold-light);
+    letter-spacing: 0.3px;
+}
+
+.section-title span {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* ---------- MAP GRID ---------- */
+
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* ---------- MAP CARDS ---------- */
+
+.map-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.map-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.map-image {
+    height: 185px;
+    background:
+        radial-gradient(
+            circle at center,
+            #344b5c,
+            #172432
+        );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.map-image span {
+    font-size: 70px;
+    color: var(--gold);
+    opacity: 0.9;
+}
+
+.map-info {
+    padding: 23px;
+}
+
+.map-info h3 {
+    color: var(--gold-light);
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.map-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 48px;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 19px;
+    padding: 10px 19px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.map-link:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* ---------- NEWS ---------- */
+
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.news-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+.news-card:hover {
+    border-color: var(--gold-dark);
+}
+
+.news-card h3 {
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.news-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ---------- FOOTER ---------- */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    margin-top: 55px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.2px;
+}
+
+/* ---------- MOBILE OVERLAY ---------- */
+
+.menu-overlay {
+    display: none;
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+
+    .main-content {
+        padding: 30px;
+    }
+
+    .map-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .hero h2 {
+        font-size: 43px;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+    .mobile-header {
+        display: flex;
+    }
+
+    .sidebar {
+        top: 0;
+        right: 0;
+        width: min(280px, 85vw);
+        height: 100dvh;
+        transform: translateX(110%);
+        transition: transform 0.3s ease;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .menu-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 150;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+    }
+
+    .menu-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main-content {
+        margin-right: 0;
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .hero {
+        min-height: 290px;
+        padding: 35px 22px;
+        margin-bottom: 38px;
+    }
+
+    .hero::after {
+        right: 8px;
+        font-size: 125px;
+    }
+
+    .hero h2 {
+        font-size: 31px;
+        letter-spacing: -0.5px;
+    }
+
+    .hero p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .section-title h2 {
+        font-size: 19px;
+    }
+
+    .map-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .map-image {
+        height: 170px;
+    }
+
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .brand {
+        margin-bottom: 30px;
+    }
+
+    .world-stats {
+        margin-top: 35px;
+    }
+
+    .footer {
+        font-size: 11px;
+    }
+}
+
+/* ---------- SMALL PHONES ---------- */
+
+@media (max-width: 380px) {
+
+    .main-content {
+        padding: 13px;
+    }
+
+    .hero {
+        padding: 28px 17px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .mobile-header h2 {
+        font-size: 16px;
+    }
+}
+
+/* ==================================================
+   MY ACCOUNT
+================================================== */
+
+.account-section {
+    margin-bottom: 55px;
+    scroll-margin-top: 30px;
+}
+
+.account-section[hidden],
+.account-status[hidden],
+#accountStatus[hidden] {
+    display: none !important;
+}
+
+.account-panel {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 35px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.account-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.account-crown {
+    color: var(--gold);
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.account-intro h2 {
+    color: var(--gold-light);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.account-intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#loginForm label {
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+#loginForm input {
+    width: 100%;
+    padding: 14px 15px;
+    background: var(--navy);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+#loginForm input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(217, 180, 94, 0.1);
+}
+
+#loginForm input::placeholder {
+    color: #788695;
+}
+
+#loginForm .gold-button,
+#accountStatus .gold-button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px 20px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+#loginForm .gold-button:hover,
+#accountStatus .gold-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+#loginMessage {
+    min-height: 22px;
+    color: #e7a5a5;
+    text-align: center;
+    font-size: 13px;
+}
+
+#accountStatus {
+    text-align: center;
+    padding-top: 15px;
+}
+
+#accountStatus h3 {
+    color: var(--gold-light);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+#accountStatus p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* ---------- ACCOUNT MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+    .account-panel {
+        padding: 25px 18px;
+        margin: 20px auto;
+    }
+
+    .account-intro h2 {
+        font-size: 23px;
+    }
+
+    .account-crown {
+        font-size: 45px;
+    }
+
+}
